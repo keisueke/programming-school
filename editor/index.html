@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="登録なしでHTML・CSS・JavaScriptを試せる学習用Webエディターです。">
+  <meta property="og:title" content="Webエディター｜Wakablog Web Lab">
+  <meta property="og:description" content="登録なしでHTML・CSS・JavaScriptを試せます。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://keisueke.github.io/programming-school/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <title>Webエディター｜Wakablog Web Lab</title>
   <style>
     :root { color-scheme:light; font-family:system-ui,sans-serif; }
@@ -12,7 +17,8 @@
     header { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:14px 20px; background:#172033; color:white; }
     header h1 { margin:0 0 3px; font-size:21px; }
     header p { margin:0; color:#cbd5e1; font-size:13px; }
-    header a { flex:0 0 auto; color:#bef264; font-weight:800; text-decoration:none; }
+    header nav { display:flex; flex:0 0 auto; gap:14px; }
+    header a { color:#bef264; font-weight:800; text-decoration:none; }
     .toolbar { display:flex; flex-wrap:wrap; gap:8px; padding:12px 20px; background:white; border-bottom:1px solid #dce2ec; }
     button { min-height:40px; padding:8px 14px; border:0; border-radius:8px; background:#e5eaf2; color:#172033; font-weight:700; cursor:pointer; }
     button:hover,button:focus-visible { outline:3px solid #93c5fd; }
@@ -29,7 +35,7 @@
   </style>
 </head>
 <body>
-  <header><div><h1>Web制作エディター</h1><p>テンプレート → コードを変える → 実行 → ダウンロード</p></div><a href="../lessons/trial/">教材を見る</a></header>
+  <header><div><h1>Web制作エディター</h1><p>テンプレート → コードを変える → 実行 → ダウンロード</p></div><nav aria-label="関連ページ"><a href="../lessons/trial/">教材</a><a href="../activities/">活動紹介</a></nav></header>
   <nav class="toolbar" aria-label="作品テンプレートと操作">
     <button type="button" data-template="card">A 自己紹介サイト</button>
     <button type="button" data-template="event">B 架空のイベント</button>

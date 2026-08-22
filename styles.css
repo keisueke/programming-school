@@ -44,5 +44,18 @@ h1 { max-width:860px; margin:0; font-size:clamp(44px,8vw,88px); line-height:1.02
 .side-card h2 { margin-top:0; font-size:20px; }
 .side-card a { display:block; margin-top:12px; color:var(--lime); font-weight:800; }
 .checkpoint { padding:14px 16px; background:#ecfccb; border-left:5px solid #65a30d; border-radius:7px; }
+details { margin-top:10px; background:#f4f7fb; border:1px solid var(--line); border-radius:10px; }
+summary { padding:11px 14px; color:var(--blue); font-weight:850; cursor:pointer; }
+details > p,details > pre { margin:0 14px 14px; }
+.activity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+.activity-card { padding:22px; background:white; border:1px solid var(--line); border-radius:18px; }
+.activity-card .icon { font-size:44px; }
+.activity-card h3 { margin:8px 0 4px; font-size:23px; }
+.activity-card p { margin:0; color:var(--muted); }
+.journey { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; counter-reset:journey; }
+.journey li { list-style:none; min-height:160px; padding:18px; background:var(--dark); color:white; border-radius:16px; }
+.journey li::before { counter-increment:journey; content:"0" counter(journey); display:block; margin-bottom:28px; color:var(--lime); font-size:13px; font-weight:900; letter-spacing:.12em; }
+.promise { padding:30px; background:var(--sky); border-radius:22px; font-size:clamp(18px,2.5vw,24px); font-weight:750; }
 @media (max-width:760px) { .global-nav div { gap:12px; font-size:14px; } .site-header { padding-top:48px; } .section-heading { align-items:start; flex-direction:column; gap:0; } .lesson-layout { grid-template-columns:1fr; } .side-card { position:static; } .feature-card,.work-card { min-height:240px; } }
+@media (max-width:760px) { .journey { grid-template-columns:1fr; } .journey li { min-height:auto; } .journey li::before { margin-bottom:8px; } }
 @media (max-width:480px) { .global-nav .brand { font-size:0; } .global-nav .brand::after { content:"Web Lab"; font-size:16px; } }
