@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="登録なしでHTML・CSS・JavaScriptを試せる学習用Webエディターです。">
+  <title>Webエディター｜Wakablog Web Lab</title>
+  <style>
+    :root { color-scheme:light; font-family:system-ui,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f5f7fb; color:#172033; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:14px 20px; background:#172033; color:white; }
+    header h1 { margin:0 0 3px; font-size:21px; }
+    header p { margin:0; color:#cbd5e1; font-size:13px; }
+    header a { flex:0 0 auto; color:#bef264; font-weight:800; text-decoration:none; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; padding:12px 20px; background:white; border-bottom:1px solid #dce2ec; }
+    button { min-height:40px; padding:8px 14px; border:0; border-radius:8px; background:#e5eaf2; color:#172033; font-weight:700; cursor:pointer; }
+    button:hover,button:focus-visible { outline:3px solid #93c5fd; }
+    .primary { background:#2563eb; color:white; }
+    .download { background:#047857; color:white; }
+    .workspace { display:grid; grid-template-columns:minmax(320px,1fr) minmax(320px,1fr); gap:12px; padding:12px; min-height:calc(100vh - 132px); }
+    .editors { display:grid; grid-template-rows:repeat(3,minmax(170px,1fr)); gap:10px; }
+    .panel { display:flex; flex-direction:column; min-height:0; overflow:hidden; background:white; border:1px solid #dce2ec; border-radius:12px; }
+    .panel h2 { margin:0; padding:9px 12px; background:#eef2f7; font-size:15px; }
+    textarea { flex:1; width:100%; min-height:130px; resize:vertical; border:0; padding:12px; font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; color:#172033; }
+    iframe { flex:1; width:100%; min-height:520px; border:0; background:white; }
+    .status { padding:8px 12px; color:#475569; font-size:13px; border-top:1px solid #e5e7eb; }
+    @media (max-width:820px) { .workspace { grid-template-columns:1fr; } iframe { min-height:420px; } }
+  </style>
+</head>
+<body>
+  <header><div><h1>Web制作エディター</h1><p>テンプレート → コードを変える → 実行 → ダウンロード</p></div><a href="../lessons/trial/">教材を見る</a></header>
+  <nav class="toolbar" aria-label="作品テンプレートと操作">
+    <button type="button" data-template="card">A 自己紹介サイト</button>
+    <button type="button" data-template="event">B 架空のイベント</button>
+    <button type="button" data-template="quiz">C 3択ミニクイズ</button>
+    <button type="button" class="primary" id="run">▶ 実行</button>
+    <button type="button" class="download" id="download">作品をダウンロード</button>
+  </nav>
+  <main class="workspace">
+    <section class="editors" aria-label="コード編集欄">
+      <div class="panel"><h2>HTML：内容</h2><textarea id="html-code" spellcheck="false"></textarea></div>
+      <div class="panel"><h2>CSS：見た目</h2><textarea id="css-code" spellcheck="false"></textarea></div>
+      <div class="panel"><h2>JavaScript：動き（発展）</h2><textarea id="js-code" spellcheck="false"></textarea></div>
+    </section>
+    <section class="panel" aria-label="実行結果"><h2>実行結果</h2><iframe id="preview" title="作品のプレビュー" sandbox="allow-scripts"></iframe><div class="status" id="status" aria-live="polite">A/B/Cから作品を選んでください。</div></section>
+  </main>
+  <script>
+    const templates = {
+      card: {
+        html: `<main class="card">
+  <p class="emoji">🌙</p>
+  <p class="tag">HELLO!</p>
+  <h1>ニックネーム：Sky</h1>
+  <p>好きなもの：ゲーム音楽と青色</p>
+  <p id="message">これから作りたいもの：音が出るクイズ</p>
+  <button id="action">ひとこと見る</button>
+</main>`,
+        css: `:root { --main-color:#2563eb; --background-color:#dbeafe; }
+body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--background-color); font-family:system-ui,sans-serif; }
+.card { width:min(520px,82vw); padding:42px; background:white; border-top:10px solid var(--main-color); border-radius:24px; box-shadow:0 18px 50px #1e3a8a33; text-align:center; }
+.emoji { font-size:64px; margin:0; }
+.tag { color:var(--main-color); font-weight:800; letter-spacing:.12em; }
+h1 { font-size:34px; }
+button { padding:12px 20px; border:0; border-radius:999px; background:var(--main-color); color:white; font-weight:800; }`,
+        js: `document.querySelector("#action").addEventListener("click", () => {
+  document.querySelector("#message").textContent = "見てくれてありがとう！";
+});`
+      },
+      event: {
+        html: `<main class="poster">
+  <p class="eyebrow">IMAGINARY EVENT</p>
+  <h1>夜空のゲーム音楽祭</h1>
+  <p class="date">9月20日 18:00 START</p>
+  <p id="message">架空のイベントなので、自由な内容で作れます。</p>
+  <button id="action">見どころを見る</button>
+</main>`,
+        css: `:root { --accent:#fbbf24; }
+body { margin:0; min-height:100vh; display:grid; place-items:center; background:#111827; color:white; font-family:system-ui,sans-serif; }
+.poster { width:min(620px,82vw); padding:48px; border:3px solid var(--accent); }
+.eyebrow,.date { color:var(--accent); font-weight:800; letter-spacing:.12em; }
+h1 { font-size:clamp(38px,7vw,70px); line-height:1.05; }
+button { padding:12px 20px; border:0; background:var(--accent); color:#111827; font-weight:800; }`,
+        js: `document.querySelector("#action").addEventListener("click", () => {
+  document.querySelector("#message").textContent = "光と音が変化するステージを企画中！";
+});`
+      },
+      quiz: {
+        html: `<main class="quiz">
+  <p class="count">QUESTION 1</p>
+  <h1>HTMLは何を担当する？</h1>
+  <div class="choices">
+    <button data-answer="wrong">色や形</button>
+    <button data-answer="correct">ページの内容</button>
+    <button data-answer="wrong">クリックの動き</button>
+  </div>
+  <p id="message">答えを1つ押してみよう。</p>
+</main>`,
+        css: `body { margin:0; min-height:100vh; display:grid; place-items:center; background:#fef3c7; color:#422006; font-family:system-ui,sans-serif; }
+.quiz { width:min(680px,84vw); padding:44px; background:white; border-radius:18px; box-shadow:12px 12px 0 #f59e0b; }
+.count { color:#b45309; font-weight:900; }
+.choices { display:grid; gap:10px; }
+button { padding:14px; border:2px solid #f59e0b; border-radius:10px; background:#fffbeb; color:#422006; font-weight:800; }`,
+        js: `document.querySelectorAll("[data-answer]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const correct = button.dataset.answer === "correct";
+    document.querySelector("#message").textContent = correct ? "正解！ HTMLは内容や構造を作ります。" : "おしい！ もう一度考えてみよう。";
+  });
+});`
+      }
+    };
+    const htmlCode = document.querySelector("#html-code");
+    const cssCode = document.querySelector("#css-code");
+    const jsCode = document.querySelector("#js-code");
+    const preview = document.querySelector("#preview");
+    const status = document.querySelector("#status");
+    function documentSource() { return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Web Project</title><style>${cssCode.value}</style></head><body>${htmlCode.value}<script>${jsCode.value}<\/script></body></html>`; }
+    function run() { preview.srcdoc = documentSource(); status.textContent = "実行しました。変更が見えたら進捗2です。"; }
+    function loadTemplate(name) { const selected=templates[name]; htmlCode.value=selected.html; cssCode.value=selected.css; jsCode.value=selected.js; run(); status.textContent=`${name.toUpperCase()}のテンプレートを開きました。文字と色を変えてみよう。`; }
+    document.querySelectorAll("[data-template]").forEach((button) => button.addEventListener("click", () => loadTemplate(button.dataset.template)));
+    document.querySelector("#run").addEventListener("click", run);
+    document.querySelector("#download").addEventListener("click", () => { const blob=new Blob([documentSource()],{type:"text/html;charset=utf-8"}); const url=URL.createObjectURL(blob); const link=document.createElement("a"); link.href=url; link.download="my-web-project.html"; link.click(); URL.revokeObjectURL(url); status.textContent="作品をダウンロードしました。ファイルを開いて確認しよう。"; });
+    loadTemplate("card");
+  </script>
+</body>
+</html>
