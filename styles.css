@@ -57,6 +57,11 @@ summary { padding:11px 14px; color:var(--blue); font-weight:850; cursor:pointer;
 details > p,details > pre { margin:0 14px 14px; }
 .activity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
 .activity-card { padding:22px; background:white; border:1px solid var(--line); border-radius:18px; }
+.example-card { display:block; padding:22px; background:var(--dark); color:white; border-radius:18px; text-decoration:none; transition:transform .18s ease; }
+.example-card:hover,.example-card:focus-visible { transform:translateY(-4px); outline:4px solid #93c5fd; }
+.example-card .label { color:var(--lime); font-size:13px; font-weight:900; letter-spacing:.08em; }
+.example-card h3 { margin:8px 0 4px; font-size:23px; }
+.example-card p { margin:0; color:#cbd5e1; }
 .activity-card .icon { font-size:44px; }
 .activity-card h3 { margin:8px 0 4px; font-size:23px; }
 .activity-card p { margin:0; color:var(--muted); }
