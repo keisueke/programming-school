@@ -33,6 +33,33 @@ h1 { max-width:860px; margin:0; font-size:clamp(44px,8vw,88px); line-height:1.02
 .flow-step h3 { margin:36px 0 6px; font-size:25px; }
 .flow-step p { margin:0; color:#cbd5e1; }
 .lesson-phase { display:inline-block; margin-bottom:8px; color:var(--blue); font-size:13px; font-weight:900; letter-spacing:.08em; }
+.language-diagram { margin:20px 0 0; }
+.language-path { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:10px; }
+.language-panel { min-width:0; padding:16px; background:#f4f7fb; border:1px solid var(--line); border-radius:16px; text-align:center; }
+.language-name { display:inline-block; padding:4px 11px; border-radius:999px; color:white; font-size:13px; font-weight:900; letter-spacing:.06em; }
+.html-name { background:#e34f26; }
+.css-name { background:#2563eb; }
+.js-name { background:#7c3aed; }
+.language-panel h3 { margin:14px 0 2px; font-size:18px; }
+.language-panel > p { margin:0; color:var(--muted); font-size:14px; }
+.diagram-arrow { color:var(--blue); font-size:28px; font-weight:900; }
+.mini-browser { overflow:hidden; margin-top:14px; background:white; border:2px solid #cbd5e1; border-radius:10px; text-align:left; }
+.browser-bar { display:flex; gap:4px; padding:7px; background:#e2e8f0; }
+.browser-bar i { width:7px; height:7px; background:#94a3b8; border-radius:50%; }
+.mini-page { min-height:128px; padding:14px; }
+.wireframe-page b,.wireframe-page > span { display:block; height:10px; margin-bottom:10px; background:#cbd5e1; border-radius:4px; }
+.wireframe-page b { width:72%; height:18px; }
+.wireframe-page .line-long { width:92%; }
+.wireframe-page .line-short { width:58%; }
+.mini-button { display:inline-block; padding:6px 10px; background:#cbd5e1; border-radius:999px; font-size:11px; font-style:normal; font-weight:800; }
+.styled-page { background:#dbeafe; text-align:center; }
+.styled-page strong,.active-page strong { display:block; color:#2563eb; font-size:16px; }
+.styled-page p,.active-page p { margin:7px 0; font-size:12px; }
+.styled-page .mini-button { background:#2563eb; color:white; }
+.active-page { background:#fef3c7; text-align:center; }
+.active-page .change-message { color:#7c3aed; font-weight:900; }
+.active-page .mini-button { background:#7c3aed; color:white; }
+.language-diagram figcaption { margin-top:14px; padding:12px 14px; background:#ecfccb; border-radius:10px; text-align:center; }
 .notice { margin-top:28px; padding:22px 24px; background:var(--sky); border-left:6px solid var(--blue); border-radius:8px; }
 .site-footer { padding:30px 0 50px; color:var(--muted); border-top:1px solid var(--line); }
 .lesson-header { padding:48px 0 26px; }
@@ -75,7 +102,7 @@ details > p,details > pre { margin:0 14px 14px; }
 .journey li { list-style:none; min-height:160px; padding:18px; background:var(--dark); color:white; border-radius:16px; }
 .journey li::before { counter-increment:journey; content:"0" counter(journey); display:block; margin-bottom:28px; color:var(--lime); font-size:13px; font-weight:900; letter-spacing:.12em; }
 .promise { padding:30px; background:var(--sky); border-radius:22px; font-size:clamp(18px,2.5vw,24px); font-weight:750; }
-@media (max-width:760px) { .global-nav div { gap:12px; font-size:14px; } .site-header { padding-top:48px; } .section-heading { align-items:start; flex-direction:column; gap:0; } .lesson-layout { grid-template-columns:1fr; } .side-card { position:static; } .feature-card,.work-card { min-height:240px; } .class-flow { grid-template-columns:1fr 1fr; } .flow-step { min-height:160px; } }
+@media (max-width:760px) { .global-nav div { gap:12px; font-size:14px; } .site-header { padding-top:48px; } .section-heading { align-items:start; flex-direction:column; gap:0; } .lesson-layout { grid-template-columns:1fr; } .side-card { position:static; } .feature-card,.work-card { min-height:240px; } .class-flow { grid-template-columns:1fr 1fr; } .flow-step { min-height:160px; } .language-path { grid-template-columns:1fr; } .diagram-arrow { justify-self:center; transform:rotate(90deg); line-height:1; } }
 @media (max-width:480px) { .class-flow { grid-template-columns:1fr; } .flow-step { min-height:auto; } .flow-step h3 { margin-top:14px; } }
 @media (max-width:760px) { .journey { grid-template-columns:1fr; } .journey li { min-height:auto; } .journey li::before { margin-bottom:8px; } }
 @media (max-width:480px) { .global-nav .brand { font-size:0; } .global-nav .brand::after { content:"Web Lab"; font-size:16px; } }
