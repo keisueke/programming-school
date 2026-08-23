@@ -44,6 +44,10 @@ h1 { max-width:860px; margin:0; font-size:clamp(44px,8vw,88px); line-height:1.02
 .side-card h2 { margin-top:0; font-size:20px; }
 .side-card a { display:block; margin-top:12px; color:var(--lime); font-weight:800; }
 .checkpoint { padding:14px 16px; background:#ecfccb; border-left:5px solid #65a30d; border-radius:7px; }
+.reference-links { display:grid; gap:10px; }
+.reference-link { display:block; padding:14px 16px; background:#f4f7fb; border:1px solid var(--line); border-radius:10px; color:var(--blue); font-weight:850; text-decoration:none; }
+.reference-link:hover,.reference-link:focus-visible { background:var(--sky); outline:3px solid #93c5fd; }
+.reference-link small { display:block; color:var(--muted); font-weight:500; }
 details { margin-top:10px; background:#f4f7fb; border:1px solid var(--line); border-radius:10px; }
 summary { padding:11px 14px; color:var(--blue); font-weight:850; cursor:pointer; }
 details > p,details > pre { margin:0 14px 14px; }
