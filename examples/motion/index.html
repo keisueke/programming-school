@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>動く夜空｜Web Lab</title><link rel="stylesheet" href="../styles.css">
+  <style>
+    .sky { position:relative; height:min(520px,65vh); margin-top:28px; overflow:hidden; background:linear-gradient(#08122c,#392b72); border-radius:24px; }
+    .moon { position:absolute; top:50px; right:12%; width:110px; height:110px; background:#fde68a; border-radius:50%; box-shadow:0 0 45px #fde68a99; animation:float 4s ease-in-out infinite; }
+    .star { position:absolute; width:10px; height:10px; background:white; border-radius:50%; animation:twinkle 1.4s ease-in-out infinite alternate; }
+    .cloud { position:absolute; left:-180px; bottom:90px; font-size:100px; animation:travel 9s linear infinite; }
+    .controls { position:absolute; left:20px; bottom:20px; z-index:2; }
+    .paused * { animation-play-state:paused!important; }
+    @keyframes float { 50% { transform:translateY(22px); } }
+    @keyframes twinkle { to { opacity:.15; transform:scale(.45); } }
+    @keyframes travel { to { transform:translateX(calc(100vw + 360px)); } }
+  </style>
+</head>
+<body>
+  <nav class="example-nav"><a href="../../activities/">← 作品例へ</a><span>アニメーション</span></nav>
+  <main class="example-shell"><p class="eyebrow">CSSアニメーション</p><h1>動く夜空</h1><p class="lead">月・星・雲を違う速さで動かしています。</p>
+    <section class="sky" id="sky"><div class="moon"></div><i class="star" style="left:12%;top:18%"></i><i class="star" style="left:28%;top:42%;animation-delay:.4s"></i><i class="star" style="left:48%;top:20%;animation-delay:.8s"></i><i class="star" style="left:68%;top:48%;animation-delay:.2s"></i><i class="star" style="left:86%;top:26%;animation-delay:.6s"></i><div class="cloud">☁️</div><div class="controls"><button id="toggle">動きを止める</button></div></section>
+  </main>
+  <script>
+    const sky=document.querySelector("#sky"),toggle=document.querySelector("#toggle"); toggle.addEventListener("click",()=>{ const stopped=sky.classList.toggle("paused"); toggle.textContent=stopped?"動かす":"動きを止める"; });
+  </script>
+</body>
+</html>
