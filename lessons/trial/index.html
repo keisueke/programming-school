@@ -13,14 +13,14 @@
   <link rel="stylesheet" href="../../styles.css">
 </head>
 <body>
-  <nav class="global-nav" aria-label="メインメニュー"><a class="brand" href="../../">Wakablog Web Lab</a><div><a href="../../activities/">活動紹介</a><a href="./">教材</a><a href="../../editor/">エディター</a><a href="../../#gallery">作品</a></div></nav>
+  <nav class="global-nav" aria-label="メインメニュー"><a class="brand" href="../../">Wakablog Web Lab</a><div><a href="../../activities/">活動紹介</a><a href="./">教材</a><a href="../../editor/">エディター</a></div></nav>
   <header class="site-header lesson-header">
     <p class="eyebrow">60 MIN TRIAL LESSON</p><h1>自己紹介Webサイトを作ろう</h1>
     <p class="lead">文字・色・動きを変えて、世界にひとつのページを完成させます。正解は一つではありません。</p>
   </header>
   <main class="page-section lesson-layout">
     <article class="lesson-content">
-      <section><h2>今日のゴール</h2><ol class="steps"><li>HTML・CSS・JavaScriptの役割を知る</li><li>テンプレートを自分らしく改造する</li><li>完成したHTMLファイルを保存する</li></ol><p class="checkpoint"><strong>個人情報は書きません。</strong> 名前はニックネームを使い、学校名、住所、連絡先、顔写真は入れないでください。</p></section>
+      <section><h2>今日のゴール</h2><ol class="steps"><li>HTML・CSS・JavaScriptの役割を知る</li><li>テンプレートを自分らしく改造する</li><li>画面共有で自分の工夫を発表する</li></ol><p class="checkpoint"><strong>個人情報は書きません。</strong> 名前はニックネームを使い、学校名、住所、連絡先、顔写真は入れないでください。</p></section>
       <section><h2>1. テンプレートを選ぶ</h2><p>エディターを開き、A「自己紹介サイト」、B「架空のイベント」、C「3択ミニクイズ」から一つ選びます。迷ったらAがおすすめです。</p><p><a class="button primary" href="../../editor/">Webエディターを開く</a></p></section>
       <section><h2>2. HTMLで内容を変える</h2><p>HTMLはページの文章やボタンなど、内容と構造を担当します。まず <code>Sky</code> や好きなものを書き換えましょう。</p><pre><code>&lt;h1&gt;ニックネーム：Sky&lt;/h1&gt;
 &lt;p&gt;好きなもの：ゲーム音楽と青色&lt;/p&gt;</code></pre><details><summary>ヒント1：どこを探す？</summary><p>HTML欄で、画面に表示されている <code>Sky</code> を探します。</p></details><details><summary>ヒント2：書き換える場所</summary><p><code>&lt;h1&gt;</code> と <code>&lt;/h1&gt;</code> の間だけを書き換えます。</p></details><details><summary>答えの例</summary><pre><code>&lt;h1&gt;ニックネーム：Blue&lt;/h1&gt;</code></pre></details></section>
@@ -31,9 +31,9 @@
       <section><h2>4. JavaScriptで動きをつける</h2><p>JavaScriptはクリックなどをきっかけにページを変化させます。ボタンを押した後のメッセージを書き換えてみましょう。</p><pre><code>document.querySelector("#message").textContent =
   "見てくれてありがとう！";</code></pre><details><summary>ヒント1：変更する文章</summary><p>JavaScript欄の最後にある、<code>" "</code> で囲まれた文章を探します。</p></details><details><summary>ヒント2：記号を残す</summary><p>ダブルクォーテーションとセミコロンは消さず、中の文章だけを変えます。</p></details><details><summary>答えの例</summary><pre><code>document.querySelector("#message").textContent =
   "ゲーム制作にも挑戦したい！";</code></pre></details></section>
-      <section><h2>5. 保存して発表する</h2><ol class="steps"><li>「作品をダウンロード」を押す</li><li>保存したHTMLをブラウザで開く</li><li>個人情報が入っていないか確認する</li><li>画面共有で工夫したところを一つ話す</li></ol><p>公開は希望者だけです。授業後に本人・保護者の同意と先生の確認がそろった作品だけ掲載します。</p></section>
+      <section><h2>5. 完成して発表する</h2><ol class="steps"><li>最後に「実行」を押して作品を確認する</li><li>個人情報が入っていないか確認する</li><li>Meetの「画面を共有」を押し、エディターのタブまたはウィンドウを選ぶ</li><li>工夫したところを一つ、30秒ほどで話す</li></ol><p>作品のダウンロードや公開は行いません。授業中の完成画面をみんなで見せ合います。</p></section>
     </article>
-    <aside class="side-card"><h2>困ったときは</h2><p>Meetのチャットに数字を送ってください。</p><p><strong>0</strong> 開けない<br><strong>1</strong> 開けた<br><strong>2</strong> 変更できた<br><strong>3</strong> 保存できた</p><a href="../../editor/">エディターへ →</a><a href="../../activities/">参加後の活動 →</a><a href="../../">トップへ →</a></aside>
+    <aside class="side-card"><h2>困ったときは</h2><p>Meetのチャットに数字を送ってください。</p><p><strong>0</strong> 開けない<br><strong>1</strong> 開けた<br><strong>2</strong> 変更できた<br><strong>3</strong> 発表できる</p><a href="../../editor/">エディターへ →</a><a href="../../activities/">参加後の活動 →</a><a href="../../">トップへ →</a></aside>
   </main>
   <footer class="site-footer"><small>Wakablog Web Lab — Trial lesson</small></footer>
 </body>

@@ -23,7 +23,6 @@
     button { min-height:40px; padding:8px 14px; border:0; border-radius:8px; background:#e5eaf2; color:#172033; font-weight:700; cursor:pointer; }
     button:hover,button:focus-visible { outline:3px solid #93c5fd; }
     .primary { background:#2563eb; color:white; }
-    .download { background:#047857; color:white; }
     .workspace { display:grid; grid-template-columns:minmax(320px,1fr) minmax(320px,1fr); gap:12px; padding:12px; min-height:calc(100vh - 132px); }
     .editors { display:grid; grid-template-rows:repeat(3,minmax(170px,1fr)); gap:10px; }
     .panel { display:flex; flex-direction:column; min-height:0; overflow:hidden; background:white; border:1px solid #dce2ec; border-radius:12px; }
@@ -35,13 +34,12 @@
   </style>
 </head>
 <body>
-  <header><div><h1>Web制作エディター</h1><p>テンプレート → コードを変える → 実行 → ダウンロード</p></div><nav aria-label="関連ページ"><a href="../lessons/trial/">教材</a><a href="../activities/">活動紹介</a></nav></header>
+  <header><div><h1>Web制作エディター</h1><p>テンプレート → コードを変える → 実行 → 画面共有</p></div><nav aria-label="関連ページ"><a href="../lessons/trial/">教材</a><a href="../activities/">活動紹介</a></nav></header>
   <nav class="toolbar" aria-label="作品テンプレートと操作">
     <button type="button" data-template="card">A 自己紹介サイト</button>
     <button type="button" data-template="event">B 架空のイベント</button>
     <button type="button" data-template="quiz">C 3択ミニクイズ</button>
     <button type="button" class="primary" id="run">▶ 実行</button>
-    <button type="button" class="download" id="download">作品をダウンロード</button>
   </nav>
   <main class="workspace">
     <section class="editors" aria-label="コード編集欄">
@@ -125,7 +123,6 @@ button { padding:14px; border:2px solid #f59e0b; border-radius:10px; background:
     function loadTemplate(name) { const selected=templates[name]; htmlCode.value=selected.html; cssCode.value=selected.css; jsCode.value=selected.js; run(); status.textContent=`${name.toUpperCase()}のテンプレートを開きました。文字と色を変えてみよう。`; }
     document.querySelectorAll("[data-template]").forEach((button) => button.addEventListener("click", () => loadTemplate(button.dataset.template)));
     document.querySelector("#run").addEventListener("click", run);
-    document.querySelector("#download").addEventListener("click", () => { const blob=new Blob([documentSource()],{type:"text/html;charset=utf-8"}); const url=URL.createObjectURL(blob); const link=document.createElement("a"); link.href=url; link.download="my-web-project.html"; link.click(); URL.revokeObjectURL(url); status.textContent="作品をダウンロードしました。ファイルを開いて確認しよう。"; });
     loadTemplate("card");
   </script>
 </body>
