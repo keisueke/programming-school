@@ -53,12 +53,14 @@
     const templates = {
       card: {
         html: `<main class="card">
-  <p class="emoji">🌙</p>
-  <p class="tag">HELLO!</p>
-  <h1>ニックネーム：Sky</h1>
-  <p>好きなもの：ゲーム音楽と青色</p>
-  <p id="message">これから作りたいもの：音が出るクイズ</p>
-  <button id="action">ひとこと見る</button>
+  <p class="emoji">🙂</p>
+  <p class="tag">MY PROFILE</p>
+  <h1>ニックネーム：ここを書きかえる</h1>
+  <p>趣味：ここを書きかえる</p>
+  <p>好きなもの：ここを書きかえる</p>
+  <p>作ってみたいもの：ここを書きかえる</p>
+  <p id="message">ひとこと：ボタンを押してね</p>
+  <button id="action">ひとことを見る</button>
 </main>`,
         css: `:root { --main-color:#2563eb; --background-color:#dbeafe; }
 body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--background-color); font-family:system-ui,sans-serif; }
@@ -68,7 +70,7 @@ body { margin:0; min-height:100vh; display:grid; place-items:center; background:
 h1 { font-size:34px; }
 button { padding:12px 20px; border:0; border-radius:999px; background:var(--main-color); color:white; font-weight:800; }`,
         js: `document.querySelector("#action").addEventListener("click", () => {
-  document.querySelector("#message").textContent = "見てくれてありがとう！";
+  document.querySelector("#message").textContent = "ひとこと：よろしくお願いします！";
 });`
       },
       event: {

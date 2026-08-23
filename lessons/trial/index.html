@@ -21,9 +21,12 @@
   <main class="page-section lesson-layout">
     <article class="lesson-content">
       <section><h2>今日のゴール</h2><ol class="steps"><li>HTML・CSS・JavaScriptの役割を知る</li><li>テンプレートを自分らしく改造する</li><li>画面共有で自分の工夫を発表する</li></ol><p class="checkpoint"><strong>個人情報は書きません。</strong> 名前はニックネームを使い、学校名、住所、連絡先、顔写真は入れないでください。</p></section>
-      <section><h2>1. テンプレートを選ぶ</h2><p>エディターを開き、A「自己紹介サイト」、B「架空のイベント」、C「3択ミニクイズ」から一つ選びます。迷ったらAがおすすめです。</p><p><a class="button primary" href="../../editor/">Webエディターを開く</a></p></section>
-      <section><h2>2. HTMLで内容を変える</h2><p>HTMLはページの文章やボタンなど、内容と構造を担当します。まず <code>Sky</code> や好きなものを書き換えましょう。</p><pre><code>&lt;h1&gt;ニックネーム：Sky&lt;/h1&gt;
-&lt;p&gt;好きなもの：ゲーム音楽と青色&lt;/p&gt;</code></pre><details><summary>ヒント1：どこを探す？</summary><p>HTML欄で、画面に表示されている <code>Sky</code> を探します。</p></details><details><summary>ヒント2：書き換える場所</summary><p><code>&lt;h1&gt;</code> と <code>&lt;/h1&gt;</code> の間だけを書き換えます。</p></details><details><summary>答えの例</summary><pre><code>&lt;h1&gt;ニックネーム：Blue&lt;/h1&gt;</code></pre></details></section>
+      <section><h2>1. カードの中身を決める</h2><p>答えられるものだけでOKです。</p><ol class="steps"><li>呼ばれたい名前・ニックネーム</li><li>趣味・好きなこと</li><li>好きなもの</li><li>作ってみたいWebサイト・ゲーム・アプリ</li></ol><p class="checkpoint"><strong>書かないもの：</strong> 本名、学校名、住所、連絡先、顔写真。答えたくない項目は「ひみつ」でも構いません。</p><p><a class="button primary" href="../../editor/">紹介カードを作る</a></p></section>
+      <section><h2>2. HTMLで穴を埋める</h2><p>HTML欄にある <code>ここを書きかえる</code> を、自分の答えに置き換えます。</p><pre><code>&lt;h1&gt;ニックネーム：ここを書きかえる&lt;/h1&gt;
+&lt;p&gt;趣味：ここを書きかえる&lt;/p&gt;
+&lt;p&gt;好きなもの：ここを書きかえる&lt;/p&gt;
+&lt;p&gt;作ってみたいもの：ここを書きかえる&lt;/p&gt;</code></pre><details><summary>ヒント1：どこを探す？</summary><p>HTML欄で <code>ここを書きかえる</code> を探します。</p></details><details><summary>ヒント2：書き換える場所</summary><p><code>&gt;</code> と <code>&lt;</code> の間だけを書き換えます。</p></details><details><summary>答えの例</summary><pre><code>&lt;h1&gt;ニックネーム：Blue&lt;/h1&gt;
+&lt;p&gt;趣味：ゲーム音楽を聴くこと&lt;/p&gt;</code></pre></details></section>
       <section><h2>3. CSSで見た目を変える</h2><p>CSSは色、余白、文字の大きさなどを担当します。色コードを一つ変えて「実行」を押してみましょう。</p><pre><code>:root {
   --main-color: #2563eb;
   --background-color: #dbeafe;
